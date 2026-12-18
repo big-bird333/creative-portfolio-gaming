@@ -32,7 +32,7 @@
             <li><strong>营销复盘与方法论沉淀：</strong>基于 CTR、GMV、ROI 等指标开展营销效果评估与创意归因分析，搭建爆款案例库，提炼可复用的广告创意方法论，推动类目广告 GMV 大盘占比半年内提升超 100%。</li>
           </ul>
         </article>
-        <article class="cv-entry">
+        <article id="wanhua" class="cv-entry">
           <header><h4>万华化学集团股份有限公司</h4><span>2024.07 – 2025.08</span></header>
           <p class="cv-role">电池事业部 · 华东区销售经理</p>
           <p><strong>简述：</strong>华东区相关产品客户开发、销售、维护；收集市场信息及分析，辅助团队决策</p>
@@ -1928,6 +1928,38 @@ document.getElementById('case-video-link').addEventListener('click', () => caseD
 
 
 
+</script>
+<script>
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const about = document.getElementById('about');
+  let checking = false, lastCheck = 0;
+  async function refreshProfile() {
+    if (about.hidden || document.hidden || checking || Date.now() - lastCheck < 15000) return;
+    checking = true;
+    try {
+      const url = new URL('./', location.href);
+      url.searchParams.set('cv', Math.floor(Date.now() / 60000));
+      const response = await fetch(url, {cache: 'no-store', mode: 'same-origin', redirect: 'error'});
+      if (!response.ok) return;
+      const template = document.createElement('template');
+      template.innerHTML = await response.text();
+      const current = about.querySelector('.cv');
+      const latest = template.content.querySelector('#about .cv');
+      if (!current || !latest || !latest.querySelector('#wanhua li')) return;
+      if (!current.isEqualNode(latest)) current.replaceWith(latest);
+      lastCheck = Date.now();
+    } catch {
+      // Keep the embedded profile when offline or if the request fails.
+    } finally {
+      checking = false;
+    }
+  }
+  new MutationObserver(refreshProfile).observe(about, {attributes: true, attributeFilter: ['hidden']});
+  window.addEventListener('pageshow', refreshProfile);
+  document.addEventListener('visibilitychange', refreshProfile);
+  refreshProfile();
+})();
 </script>
 </body></html>
 
