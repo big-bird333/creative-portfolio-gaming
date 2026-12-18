@@ -154,10 +154,10 @@ function createVideoCard(entry, showTitle) {
   const player = el('video');
   player.controls = true;
   player.playsInline = true;
-  player.preload = 'metadata';
+  player.preload = 'none';
   player.src = entry.src;
   player.setAttribute('aria-label', entry.title);
-  if (entry.poster) player.poster = entry.poster;
+  player.poster = entry.poster || entry.src.replace('assets/videos/current/', 'assets/posters/').replace('.mp4', '.jpg');
   player.addEventListener('play', () => pauseVideos(document, player));
   card.append(player);
   if (showTitle) card.append(el('h3', '', entry.title));
